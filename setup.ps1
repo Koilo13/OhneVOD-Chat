@@ -16,8 +16,8 @@ try {
         throw "winget is missing. Install 'App Installer' from the Microsoft Store, then run setup.bat again."
     }
 
-    Step "Installing Python, FFmpeg, yt-dlp and 7-Zip (accept any pop-ups)"
-    foreach ($id in 'Python.Python.3.12', 'Gyan.FFmpeg', 'yt-dlp.yt-dlp', '7zip.7zip') {
+    Step "Installing Python, FFmpeg, yt-dlp, Deno and 7-Zip (accept any pop-ups)"
+    foreach ($id in 'Python.Python.3.12', 'Gyan.FFmpeg', 'yt-dlp.yt-dlp', 'DenoLand.Deno', '7zip.7zip') {
         Write-Host "  $id ..."
         winget install --id $id -e --silent --accept-package-agreements --accept-source-agreements | Out-Null
     }
