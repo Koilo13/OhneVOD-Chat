@@ -36,6 +36,13 @@ it continues where it stopped. Delete a stream's folder when you're done.
 
 Player keys: F = fullscreen, Space = pause, arrows = skip.
 
+AGE-RESTRICTED YOUTUBE VODS
+---------------------------
+Some YouTube VODs need you to be logged in. run.bat then tries your
+Firefox login automatically: install Firefox, log in to YouTube there
+(an adult account), close Firefox, and run run.bat again.
+(Chrome/Edge logins can't be read by the downloader on Windows.)
+
 
 PLEASE
 ------

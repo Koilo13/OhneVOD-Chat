@@ -24,7 +24,15 @@ if not exist twitch.mp4 yt-dlp -o twitch.mp4 "%TW%"
 if not exist twitch.mp4 goto fail
 
 echo [2/5] Downloading the YouTube VOD (low quality, only the sound matters)...
-if not exist youtube.mkv yt-dlp -f "bv*[height<=360]+ba" --merge-output-format mkv -o youtube.mkv "%YT%"
+set YTCOOK=
+if exist "%~dp0cookies.txt" set YTCOOK=--cookies "%~dp0cookies.txt"
+if not exist youtube.mkv yt-dlp %YTCOOK% -f "bv*[height<=360]+ba" --merge-output-format mkv -o youtube.mkv "%YT%"
+if exist youtube.mkv goto ytok
+if defined YTCOOK goto ytok
+echo.
+echo YouTube needs a login for this video (age restricted). Trying with your Firefox login...
+yt-dlp --cookies-from-browser firefox -f "bv*[height<=360]+ba" --merge-output-format mkv -o youtube.mkv "%YT%"
+:ytok
 if not exist youtube.mkv goto fail
 
 echo [3/5] Downloading Twitch chat...
